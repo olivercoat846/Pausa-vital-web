@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1739">
+  <title>Pausa Vital | Bienestar laboral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="logo" href="#" data-page="inicio"><span class="logo-mark">P</span><span>Pausa <b>Vital</b></span></a>
+      <nav class="guided-nav">
+        <button data-page="inicio" class="active"><i>⌂</i><span>Inicio</span></button>
+        <button id="navEval" disabled><i>1</i><span>Evaluar estrés</span></button>
+        <button id="navMood" disabled><i>2</i><span>Estado emocional</span></button>
+        <button id="navTech" disabled><i>3</i><span>Plan de bienestar</span></button>
+        <button id="navProgress" disabled><i>4</i><span>Mi progreso</span></button>
+      </nav>
+      <div class="side-card">
+        <span>PAUSA DEL DÍA</span>
+        <p>Un minuto consciente también cuenta.</p>
+        <button onclick="iniciarEvaluacion()">Comenzar recorrido</button>
+      </div>
+      <small>Bienestar laboral · 2026</small>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div><b id="pageName">Inicio</b><small id="today"></small></div>
+        <div class="avatar">PV</div>
+      </header>
+
+      <section id="inicio" class="page active">
+        <div class="web-brand-hero">
+          <div class="web-brand-copy">
+            <span class="eyebrow">PLATAFORMA DIGITAL DE BIENESTAR</span>
+            <h1>Haz una pausa.<br>Escucha cómo te sientes.</h1>
+            <p>Evalúa tu estrés laboral, registra tu estado emocional y recibe un plan de bienestar adaptado a tus resultados.</p>
+            <button class="primary" onclick="iniciarEvaluacion()">Comenzar evaluación →</button>
+          </div>
+          <div class="web-brand-visual">
+            <img src="logo-pausa-vital.jpg" alt="Pausa Vital">
+          </div>
+        </div>
+
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">BIENESTAR EMOCIONAL EN EL TRABAJO</span>
+            <h1>Haz una pausa.<br><em>Vuelve a ti.</em></h1>
+            <p>Conoce tu nivel de estrés laboral, registra cómo te sientes y encuentra herramientas breves para cuidar tu bienestar.</p>
+            <div class="hero-actions">
+              <button class="primary" onclick="iniciarEvaluacion()">Evaluar mi estrés <span>→</span></button>
+              <button class="ghost" onclick="iniciarEvaluacion()">Comenzar paso a paso</button>
+            </div>
+            <p class="privacy">◉ Tus registros permanecen en este navegador.</p>
+          </div>
+          <div class="visual-card">
+            <div class="orb orb-a"></div><div class="orb orb-b"></div>
+            <div class="glass">
+              <span>Tu bienestar hoy</span>
+              <div class="pulse"><i></i><b>Respira</b></div>
+              <p>Inhala lentamente. Suelta la tensión.</p>
+            </div>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <article><span>01</span><div><b>Evalúa</b><p>5 preguntas · menos de 2 min</p></div></article>
+          <article><span>02</span><div><b>Comprende</b><p>Resultado orientativo inmediato</p></div></article>
+          <article><span>03</span><div><b>Actúa</b><p>Técnicas simples de autocuidado</p></div></article>
+        </div>
+      </section>
+
+      <section id="evaluacion" class="page">
+        <div class="section-head">
+          <div><span class="eyebrow">AUTOEVALUACIÓN</span><h1>¿Cómo estás viviendo tu jornada laboral?</h1><p>Selecciona la frecuencia que mejor represente tu experiencia reciente.</p></div>
+          <div class="step-ring"><b id="stepNumber">1</b><span>de 5</span></div>
+        </div>
+        <div class="quiz-shell">
+          <div class="quiz-progress"><div id="progressBar"></div></div>
+          <div class="quiz-body">
+            <span id="questionTag">PREGUNTA 01</span>
+            <h2 id="questionText"></h2>
+            <div id="options" class="options"></div>
+          </div>
+          <div class="quiz-footer">
+            <button id="prevBtn" class="back" onclick="anterior()">← Anterior</button>
+            <span id="answerHint">Selecciona una opción</span>
+            <button class="next" onclick="siguiente()">Continuar →</button>
+          </div>
+        </div>
+        <p class="disclaimer">Esta herramienta es orientativa y no constituye un diagnóstico médico o psicológico.</p>
+      </section>
+
+      <section id="resultado" class="page">
+        <div class="section-head compact"><div><span class="eyebrow">TU RESULTADO</span><h1>Resumen de bienestar laboral</h1></div></div>
+        <div class="result-layout">
+          <article class="score-card">
+            <span id="resultBadge"></span>
+            <div class="score-circle"><b id="scoreText">0</b><small>/ 25</small></div>
+            <h2 id="levelTitle"></h2>
+            <div class="meter"><i></i><i></i><i></i><span id="meterDot"></span></div>
+            <div class="meter-labels"><span>Bajo</span><span>Moderado</span><span>Alto</span></div>
+          </article>
+          <article class="insight-card">
+            <span class="eyebrow">INTERPRETACIÓN</span>
+            <h2 id="resultHeading"></h2>
+            <p id="resultDescription"></p>
+            <div id="recommendation" class="recommendation"></div>
+            <div class="result-actions">
+              <button class="primary" onclick="continuarAEstado()">Continuar: indicar mi estado emocional →</button>
+              <button class="ghost dark" onclick="iniciarEvaluacion()">Repetir evaluación</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="estado" class="page">
+        <div class="section-head"><div><span class="eyebrow">CHECK-IN EMOCIONAL</span><h1>¿Cómo te sientes hoy?</h1><p>Registrar tu estado puede ayudarte a reconocer patrones con el tiempo.</p></div></div>
+        <div class="mood-panel">
+          <div id="moods" class="moods">
+            <button data-name="Muy bien" data-emoji="😄">😄<span>Muy bien</span></button>
+            <button data-name="Bien" data-emoji="🙂">🙂<span>Bien</span></button>
+            <button data-name="Neutral" data-emoji="😐">😐<span>Neutral</span></button>
+            <button data-name="Cansado" data-emoji="😓">😓<span>Cansado</span></button>
+            <button data-name="Mal" data-emoji="😞">😞<span>Mal</span></button>
+          </div>
+          <div id="moodMessage" class="mood-message"><span>♡</span><div><b>Aún no has registrado tu estado de hoy</b><p>Elige la emoción que mejor te representa.</p></div></div>
+          <button id="moodContinue" class="primary flow-continue" onclick="generarPlan()" disabled>Ver mi plan personalizado →</button>
+        </div>
+      </section>
+
+      <section id="tecnicas" class="page">
+        <div class="section-head"><div><span class="eyebrow">PLAN PERSONALIZADO</span><h1 id="planTitle">Tu plan de bienestar</h1><p id="planIntro">Recomendaciones basadas en tu evaluación y estado emocional.</p></div></div>
+        <div id="personalPlan" class="tech-grid"></div>
+        <div class="plan-next">
+          <p>Cuando estés listo, revisa el resumen de tu recorrido y tus registros.</p>
+          <button class="primary" onclick="finalizarRecorrido()">Finalizar y ver mi progreso →</button>
+        </div>
+      </section>
+
+      <section id="progreso" class="page">
+        <div class="section-head"><div><span class="eyebrow">SEGUIMIENTO LOCAL</span><h1>Mi progreso</h1><p>Un resumen de los registros guardados en este dispositivo.</p></div><button class="danger-link" onclick="borrarDatos()">Borrar mis datos</button></div>
+        <div class="stats">
+          <article><span>Evaluaciones</span><b id="testCount">0</b><small>registros guardados</small></article>
+          <article><span>Último puntaje</span><b id="lastScore">—</b><small id="lastLevel">Sin evaluación</small></article>
+          <article><span>Estado reciente</span><b id="lastMood">—</b><small id="moodDate">Sin registro</small></article>
+        </div>
+        <article class="history-card"><div class="card-title"><h2>Historial de evaluaciones</h2><span>Últimas 10</span></div><div id="history"></div></article>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
